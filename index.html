@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Academic portfolio of Dr. Fei-Fei Li — Sequoia Capital Professor of Computer Science at Stanford University, creator of ImageNet, and pioneer in human-centered AI.">
+  <meta name="theme-color" content="#0A0A0C">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <title>Fei-Fei Li — Professor of Computer Science</title>
+
+  <!-- Editorial typography with offline system fallbacks defined in style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <!-- Top scroll progress hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Strict 3-zone sticky header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#overview" class="brand-wordmark" id="brandWordmark">Fei-Fei Li</a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <a href="#overview" class="nav-link" data-nav="overview">Overview</a>
+        <a href="#work" class="nav-link" data-nav="work">Work</a>
+        <a href="#experience" class="nav-link" data-nav="experience">Experience</a>
+        <a href="#impact" class="nav-link" data-nav="impact">Impact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="header-cta" id="headerCta">Contact</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile navigation drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#overview" class="mobile-nav-link">Overview</a>
+        <a href="#work" class="mobile-nav-link">Work</a>
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#impact" class="mobile-nav-link">Impact</a>
+        <a href="#contact" class="mobile-nav-link mobile-nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- 1. Split Hero + 4-column Highlights Strip -->
+    <section class="hero-section" id="overview" aria-labelledby="heroHeadline">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow hero-stagger" id="heroEyebrow"></p>
+            <h1 class="hero-headline hero-stagger" id="heroHeadline"></h1>
+            <p class="hero-summary hero-stagger" id="heroSummary"></p>
+            <div class="hero-actions hero-stagger">
+              <a href="#work" class="btn btn-primary" id="heroPrimaryCta">Explore Research</a>
+              <a href="#experience" class="btn-text" id="heroSecondaryCta">Academic Record</a>
+            </div>
+            <p class="hero-meta hero-stagger" id="heroMeta"></p>
+          </div>
+
+          <figure class="hero-figure hero-stagger" id="heroFigure">
+            <div class="hero-media-frame" id="heroMediaFrame"></div>
+            <figcaption class="hero-caption" id="heroCaption"></figcaption>
+          </figure>
+        </div>
+
+        <div class="highlights-strip" id="highlightsStrip" aria-label="Key academic highlights"></div>
+      </div>
+    </section>
+
+    <!-- 2. About & Core Research Pillars -->
+    <section class="section reveal" id="about" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-story">
+            <p class="section-index">01 / Biography &amp; Inquiry</p>
+            <h2 class="section-heading" id="aboutHeading"></h2>
+            <div class="prose" id="aboutParagraphs"></div>
+            <div class="education-block" id="educationBlock"></div>
+          </div>
+
+          <div class="capabilities-column">
+            <p class="section-label">Core Research Pillars</p>
+            <ol class="capabilities-list" id="capabilitiesList"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Selected Work / Research Case Studies -->
+    <section class="section reveal" id="work" aria-labelledby="workHeading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-index">02 / Selected Scholarship</p>
+            <h2 class="section-heading" id="workHeading">Research &amp; Case Studies</h2>
+          </div>
+          <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter research by category"></div>
+        </div>
+
+        <div class="work-stage" id="workStage" aria-live="polite">
+          <article class="featured-work" id="featuredWork"></article>
+          <div class="work-grid" id="workGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Experience Timeline, Recognition & Quote Switcher -->
+    <section class="section reveal" id="experience" aria-labelledby="experienceHeading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-index">03 / Appointments &amp; Honors</p>
+            <h2 class="section-heading" id="experienceHeading">Academic Record</h2>
+          </div>
+        </div>
+
+        <div class="experience-layout">
+          <div class="timeline-wrap">
+            <h3 class="subsection-heading">Experience &amp; Leadership</h3>
+            <ol class="timeline-list" id="timelineList"></ol>
+          </div>
+
+          <div class="awards-wrap">
+            <h3 class="subsection-heading">Honors &amp; Recognition</h3>
+            <ul class="awards-list" id="awardsList"></ul>
+          </div>
+        </div>
+
+        <div class="quote-module" id="quoteModule" aria-label="Selected perspectives">
+          <div class="quote-header">
+            <p class="section-label">Selected Voices &amp; Reflections</p>
+            <div class="quote-controls">
+              <button type="button" class="quote-btn" id="quotePrev" aria-label="Previous quote">&larr;</button>
+              <span class="quote-counter" id="quoteCounter">01 / 04</span>
+              <button type="button" class="quote-btn" id="quoteNext" aria-label="Next quote">&rarr;</button>
+            </div>
+          </div>
+          <div class="quote-viewport" id="quoteViewport" aria-live="polite">
+            <blockquote class="quote-text" id="quoteText"></blockquote>
+            <div class="quote-attribution">
+              <span class="quote-author" id="quoteAuthor"></span>
+              <span class="quote-source" id="quoteSource"></span>
+            </div>
+          </div>
+          <div class="quote-index-bar" id="quoteIndexBar" role="tablist" aria-label="Choose quote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Impact, Institutions & Public Writing -->
+    <section class="section reveal" id="impact" aria-labelledby="impactHeading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-index">04 / Institutions &amp; Public Impact</p>
+            <h2 class="section-heading" id="impactHeading">Teaching, Policy &amp; Writing</h2>
+          </div>
+        </div>
+
+        <div class="impact-grid" id="impactGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Contact & Validated Inquiry Form with localStorage Log -->
+    <section class="section section-contact reveal" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-details">
+            <p class="section-index">05 / Correspondence</p>
+            <h2 class="section-heading" id="contactHeading">Academic Inquiries</h2>
+            <p class="contact-intro" id="contactIntro"></p>
+
+            <dl class="contact-list" id="contactList"></dl>
+
+            <div class="public-links" id="publicLinks" aria-label="Academic profiles and public links"></div>
+          </div>
+
+          <div class="contact-form-panel">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label for="senderName">Full Name</label>
+                  <input type="text" id="senderName" name="name" placeholder="Dr. Ada Lovelace" autocomplete="name" required>
+                  <span class="field-error" id="errName" role="alert"></span>
+                </div>
+                <div class="form-field">
+                  <label for="senderEmail">Email Address</label>
+                  <input type="email" id="senderEmail" name="email" placeholder="name@institution.edu" autocomplete="email" required>
+                  <span class="field-error" id="errEmail" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-row-two">
+                <div class="form-field">
+                  <label for="senderOrg">Organization / Role</label>
+                  <input type="text" id="senderOrg" name="organization" placeholder="University, Lab, or Publication" autocomplete="organization">
+                  <span class="field-error" id="errOrg" role="alert"></span>
+                </div>
+                <div class="form-field">
+                  <label for="inquirySubject">Subject</label>
+                  <select id="inquirySubject" name="subject" required></select>
+                  <span class="field-error" id="errSubject" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="senderMessage">Message</label>
+                <textarea id="senderMessage" name="message" rows="5" placeholder="Please share context regarding your research collaboration, lecture invitation, or media inquiry." required></textarea>
+                <span class="field-error" id="errMessage" role="alert"></span>
+              </div>
+
+              <div class="form-footer">
+                <button type="submit" class="btn btn-primary">Send Note</button>
+                <p class="form-privacy">Notes are validated and saved locally in your browser via <code>localStorage</code>.</p>
+              </div>
+
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="saved-notes-section">
+              <div class="saved-notes-bar">
+                <button type="button" class="btn-text-mono" id="toggleSavedNotes" aria-expanded="false" aria-controls="savedNotesPanel">
+                  View Saved Notes (<span id="savedNotesCount">0</span>)
+                </button>
+                <button type="button" class="btn-text-mono btn-danger-subtle" id="clearSavedNotes" hidden>Clear All</button>
+              </div>
+              <div class="saved-notes-panel" id="savedNotesPanel" hidden>
+                <ul class="saved-notes-list" id="savedNotesList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Minimal Footer with Adapt Profile Schema Trigger -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" id="footerCopy"></p>
+      <div class="footer-actions">
+        <button type="button" class="btn-text-mono" id="openSchemaBtn">Adapt Profile Schema</button>
+        <a href="#overview" class="btn-text-mono">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Research / Case Study Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-topbar">
+        <div class="modal-meta-line">
+          <span class="mono-index" id="modalCategory"></span>
+          <span class="meta-separator" aria-hidden="true">/</span>
+          <span class="mono-index" id="modalYear"></span>
+        </div>
+        <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close case study">&times;</button>
+      </div>
+
+      <div class="modal-body" id="projectModalBody">
+        <div class="modal-hero-media" id="modalMedia"></div>
+
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-subtitle" id="modalSubtitle"></p>
+
+        <div class="modal-meta-grid" id="modalMetaGrid"></div>
+
+        <div class="modal-sections">
+          <section class="modal-section">
+            <h3 class="modal-section-label">Overview &amp; Challenge</h3>
+            <p id="modalOverview"></p>
+          </section>
+
+          <section class="modal-section">
+            <h3 class="modal-section-label">Approach &amp; Methodology</h3>
+            <p id="modalApproach"></p>
+          </section>
+
+          <section class="modal-section">
+            <h3 class="modal-section-label">Key Contributions</h3>
+            <ul class="modal-list" id="modalContributions"></ul>
+          </section>
+
+          <section class="modal-section">
+            <h3 class="modal-section-label">Outcomes &amp; Impact</h3>
+            <ul class="modal-list" id="modalOutcomes"></ul>
+          </section>
+
+          <blockquote class="modal-quote" id="modalQuoteBlock" hidden>
+            <p id="modalQuoteText"></p>
+            <cite id="modalQuoteCite"></cite>
+          </blockquote>
+
+          <div class="modal-links" id="modalLinks"></div>
+        </div>
+      </div>
+
+      <div class="modal-bottombar">
+        <button type="button" class="modal-nav-btn" id="modalPrevBtn">&larr; Previous</button>
+        <span class="mono-index" id="modalIndexLabel">01 / 06</span>
+        <button type="button" class="modal-nav-btn" id="modalNextBtn">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Adapt Profile Schema Modal -->
+  <div class="modal-backdrop" id="schemaModal" role="dialog" aria-modal="true" aria-labelledby="schemaModalTitle" hidden>
+    <div class="modal-dialog modal-dialog-schema">
+      <div class="modal-topbar">
+        <span class="mono-index">Reusable Portfolio Schema · JSON</span>
+        <button type="button" class="modal-close" id="closeSchemaModal" aria-label="Close schema modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <h2 class="modal-title" id="schemaModalTitle">Adapt Profile Schema</h2>
+        <p class="modal-subtitle">
+          Every name, date, publication, project, award, quote, and contact detail is driven by a single structured object in <code>data.js</code>. Edit, copy, export, load a starter template, or apply custom JSON below to switch this entire portfolio live.
+        </p>
+
+        <div class="schema-toolbar">
+          <button type="button" class="btn-secondary-sm" id="copySchemaBtn">Copy JSON</button>
+          <button type="button" class="btn-secondary-sm" id="exportSchemaBtn">Export .json</button>
+          <button type="button" class="btn-secondary-sm" id="loadTemplateBtn">Load Starter Template</button>
+          <button type="button" class="btn-secondary-sm btn-danger-subtle" id="resetSchemaBtn">Reset Default</button>
+        </div>
+
+        <label for="schemaTextarea" class="sr-only">Portfolio JSON schema editor</label>
+        <textarea id="schemaTextarea" class="schema-textarea" spellcheck="false"></textarea>
+
+        <p class="schema-status" id="schemaStatus" role="status" aria-live="polite"></p>
+
+        <div class="schema-apply-row">
+          <button type="button" class="btn btn-primary" id="applySchemaBtn">Apply JSON Live</button>
+          <span class="form-privacy">Live overrides persist in <code>localStorage</code> until reset.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data must load before script.js (relative paths only for file:// support) -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
